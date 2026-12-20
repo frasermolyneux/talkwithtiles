@@ -1,10 +1,10 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0.402 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0.101 AS build
 WORKDIR /source
 COPY . .
 RUN dotnet publish src/MX.TalkWithTiles.Web/MX.TalkWithTiles.Web.csproj \
     --configuration Release --output /publish --nologo
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM mcr.microsoft.com/dotnet/aspnet:11.0
 WORKDIR /app
 COPY --from=build /publish .
 ENV ASPNETCORE_HTTP_PORTS=8080 \

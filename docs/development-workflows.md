@@ -47,6 +47,10 @@ activation require separate authorization.
 ## Local commands
 
 See [container-runtime.md](container-runtime.md) for the disposable database setup.
+Use the .NET 11 SDK selected by `global.json`. The web image builds with the same
+SDK feature band and runs on the .NET 11 ASP.NET Core runtime.
+For Razor view changes during development, use `dotnet watch` instead of the
+obsolete runtime-compilation package.
 
 ```powershell
 dotnet build src\MX.TalkWithTiles.slnx
