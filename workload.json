@@ -15,7 +15,7 @@
   "services": [
     {
       "name": "talkwithtiles-web",
-      "image": "acr7ca0fd3326df.azurecr.io/workloads/talkwithtiles/web@sha256:3188273aee5ff0884aaa022e91e3f43a2e590e8dbbd528a14ff0ce39df23da85",
+      "image": "acr7ca0fd3326df.azurecr.io/workloads/talkwithtiles/web@sha256:07b04c75374bc29928c71c9bec4fefca5394184b31f2a85d5a4261e17e1d9242",
       "runAs": "1654:1654",
       "environment": {
         "ASPNETCORE_ENVIRONMENT": "Production",
@@ -70,7 +70,7 @@
     },
     {
       "name": "talkwithtiles-postgres",
-      "image": "acr7ca0fd3326df.azurecr.io/workloads/talkwithtiles/postgres@sha256:4650a73d9a0d0ebef8b5812400e8fdf71d237a23f5971bd9bc64400688ba32de",
+      "image": "acr7ca0fd3326df.azurecr.io/workloads/talkwithtiles/postgres@sha256:c8cb9431d3db659c3638cc058a361a703da8a58a80eabb7f5c8926db6f55a7ce",
       "runAs": "999:1654",
       "networks": [
         "database"
