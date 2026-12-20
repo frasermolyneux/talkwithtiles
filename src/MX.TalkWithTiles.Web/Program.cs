@@ -72,10 +72,6 @@ if (!testingEnabled)
 {
     mvcBuilder.AddMicrosoftIdentityUI();
 }
-if (builder.Environment.IsDevelopment())
-{
-    mvcBuilder.AddRazorRuntimeCompilation();
-}
 builder.Services.AddRazorPages();
 
 // Response compression
