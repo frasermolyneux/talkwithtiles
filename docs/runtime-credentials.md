@@ -11,10 +11,9 @@ Review the full plan before dispatch. Legacy resource retirement requires
 separate authorization and verified server, authentication and restore acceptance.
 
 The Runtime Infrastructure PR plan runs without publishing a binary plan
-artifact. PR Verify also has a separately configured opt-in Production plan
-(`run-prd-plan`, evaluated only on its source events; see
-[development-workflows.md](development-workflows.md)); inspect its workflow and
-artifact handling before using it. Terraform pins are
+artifact. The separate Plan Prd workflow (`run-prd-plan`; see
+[development-workflows.md](development-workflows.md)) also has an opt-in
+Production plan; inspect its workflow and artifact handling before using it. Terraform pins are
 maintained in the root and workflow configuration.
 
 After the scoped delegation and reviewed vault/host permissions are applied,
