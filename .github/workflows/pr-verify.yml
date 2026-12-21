@@ -64,6 +64,8 @@ jobs:
           AZURE_SUBSCRIPTION_ID: ${{ env.AZURE_SUBSCRIPTION_ID }}
 
   terraform-plan-prd:
+    # run-prd-plan is read on source events only. Do not add `labeled`: skipped jobs publish
+    # check runs, so a label-only run would report a skipped required build-and-test.
     if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository && contains(github.event.pull_request.labels.*.name, 'run-prd-plan')
     permissions:
       contents: read
