@@ -39,14 +39,17 @@
 Azure Deploy Dev/Deploy Prd fail explicitly on dispatch and have no push or
 scheduled triggers: PostgreSQL builds must not overwrite the old App Service.
 Development plans are disabled. The separate Plan Prd workflow
-(`plan-prd.yml`) holds the opt-in Production plan, moved unchanged from PR
-Verify with the same permissions, Production environment and plan concurrency.
+(`plan-prd.yml`) holds the opt-in Production plan, moved from PR Verify with
+the same permissions, Production environment and plan concurrency group, now
+queued so a label run never displaces a pending plan.
 It runs only for same-repository non-draft PRs carrying `run-prd-plan`, on
 `opened`, `synchronize`, `reopened`, `ready_for_review`, or when that exact
-label is added; other labels start no plan. PR Verify stays source-only, so
-label events never publish a skipped required `build-and-test` check or a
-source-unvalidated PR Verify run for Promote Image or Validate Workload
-Contract. Runtime Infrastructure separately plans eligible Terraform PRs
+label is added; other labels start no plan. PR Verify stays source-only:
+adding `labeled` there would rerun build, E2E and test reporting for every
+label, and skipping those jobs for labels would instead publish a skipped
+required `build-and-test` check and a source-unvalidated PR Verify run for
+Promote Image and Validate Workload Contract. Runtime Infrastructure
+separately plans eligible Terraform PRs
 and applies only on approved `main` dispatch. Review workflow permissions and
 outputs before use. Destroy workflows are operator-only. Retirement and host
 activation require separate authorization.
