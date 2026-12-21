@@ -1,0 +1,47 @@
+name: Plan Prd
+
+# Opt-in Production plan, kept out of PR Verify so label events neither rerun
+# source validation nor publish skipped required build-and-test checks.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, labeled]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}-${{ github.event.action == 'labeled' && github.run_id || github.event.pull_request.head.sha }}
+  cancel-in-progress: false
+
+jobs:
+  terraform-plan-prd:
+    if: >-
+      github.event.pull_request.draft == false &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      contains(github.event.pull_request.labels.*.name, 'run-prd-plan') &&
+      (contains(fromJSON('["opened","synchronize","reopened","ready_for_review"]'), github.event.action) ||
+       (github.event.action == 'labeled' && github.event.label.name == 'run-prd-plan'))
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
+    environment: Production
+    runs-on: ubuntu-latest
+    concurrency:
+      group: ${{ github.repository }}-prd-plan
+      cancel-in-progress: false
+      queue: max
+    env:
+      TF_CLI_ARGS_plan: -lock-timeout=10m
+    steps:
+      # terraform-plan/v5.0.0 @ 027d7e31bb32b734090aaed01b36d74f1d658b61
+      - uses: frasermolyneux/actions/terraform-plan@977ddbedf7f5c6e2fae98ff1d6ec6a9c7669d778
+        with:
+          terraform-version: 1.17.0
+          terraform-environment: prd
+          terraform-folder: terraform
+          terraform-var-file: tfvars/prd.tfvars
+          terraform-backend-file: backends/prd.backend.hcl
+          plan-artifact-name: terraform-plan-prd
+          AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+          AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
