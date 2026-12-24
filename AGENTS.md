@@ -4,6 +4,8 @@ Talk With Tiles is an ASP.NET Core MVC application with PostgreSQL,
 certificate-backed Microsoft/Entra authentication and constrained container
 packaging. See `docs/container-runtime.md` before runtime changes.
 
+Follow the shared [delivery workflow](https://github.com/frasermolyneux/.github/blob/main/docs/delivery-workflow.md). Repository-specific exceptions are listed below.
+
 ## Repository layout
 
 - `src/MX.TalkWithTiles.slnx` - application and unit-test projects
