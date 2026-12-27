@@ -18,7 +18,7 @@ jobs:
     steps:
       - name: Set up repository runtimes
         # copilot-setup/v2.0.0 @ 67474edecb94ff248214815174c507e2daac324c
-        uses: frasermolyneux/actions/copilot-setup@67474edecb94ff248214815174c507e2daac324c
+        uses: frasermolyneux/actions/copilot-setup@44bb6fb5152805a7ec6a43717f028d195f05f320
         with:
           checkout-repo: 'false'
           setup-dotnet: 'true'
