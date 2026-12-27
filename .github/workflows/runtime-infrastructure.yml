@@ -24,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       # terraform-setup/v1.1.0 @ 594500f81ee7fdb65616bba793f8cdf9025d57b2
-      - uses: frasermolyneux/actions/terraform-setup@594500f81ee7fdb65616bba793f8cdf9025d57b2
+      - uses: frasermolyneux/actions/terraform-setup@027d7e31bb32b734090aaed01b36d74f1d658b61
         with:
           terraform-folder: terraform
           terraform-version: 1.17.0
@@ -66,7 +66,7 @@ jobs:
           AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
           AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
           AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
-      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906
+      - uses: azure/login@dd104cccd42cbd608de2c6d3d0c5822097a29b4e
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
