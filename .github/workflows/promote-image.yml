@@ -32,7 +32,7 @@ jobs:
           count="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?per_page=100" --jq '[.artifacts[] | select(.name == "image-promotion" and .expired == false)] | length')"
           test "$count" -le 1
           if [[ "$count" == 1 ]]; then echo "available=true" >>"$GITHUB_OUTPUT"; fi
-      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc
+      - uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e
         if: steps.payload.outputs.available == 'true'
         id: app-token
         with:
